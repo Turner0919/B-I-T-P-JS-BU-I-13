@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+    <section class="bg-success p-2 border border-primary">
+        <div class="p-3">
+            <h1 class="text-danger bg-warning w-25 text-center">QUẢN LÝ TUYỂN SINH</h1>
+        </div >
+        <div class="d-flex">
+            <div>
+                <input id="diemchuan" type="number" class="form-control w-100 mx-4" placeholder="Điểm chuẩn">
+            <br>
+            <select id="khuvuc" type="string" class="form-control w-100 mx-4" placeholder="Chọn khu vực" >
+                <option value="">---Chọn khu vực---</option>
+                <option value="X">X</option>
+                <option value="A">A</option>
+                <option value="B">B</option>
+                <option value="C">C</option>
+            </select>
+            <br>
+            <select id="doituong" type="string" class="form-control w-100 mx-4" placeholder="Chọn đối tượng" >
+                <option value="">---Chọn đối tượng---</option>
+                <option value=0>0</option>
+                <option value=1>1</option>
+                <option value=2>2</option>
+                <option value=3>3</option>
+            </select>
+            </div>
+            <br>
+            <div class="mx-4">
+                <input id="diemso1" type="number" class="form-control w-100 mx-4" placeholder="Điểm số 1">
+            <br>
+            <input id="diemso2" type="number" class="form-control w-100 mx-4" placeholder="Điểm số 2">
+            <br>
+            <input id="diemso3" type="number" class="form-control w-100 mx-4" placeholder="Điểm số 3">
+            <br>
+            </div>
+        </div>
+        <button onclick="HienThiThongTin1()" id="luongKETQUA1" class="btn btn-warning mx-4 p-3 fw-bold custom-bold">KẾT QUẢ</button>
+        <div class="mt-4 bg-light w-25 mx-4 custom-bold">
+            📚<span id="khuvucchon"></span>
+        </div>
+        <style> 
+            .custom-bold {
+            font-weight: bold !important;
+            font-size:large;
+            }
+        </style>
+        <br>  
+    </section>
+    <section class="bg-info p-3 mt-4">
+        <div class="p-3">
+            <h1 class="text-danger bg-warning w-25 text-center">TÍNH TIỀN ĐIỆN</h1>
+        </div >
+        <div class="d-flex w-50">
+            <input id="hovaten" type="string" class="form-control w-75 mx-4" placeholder="Nhập họ tên">
+            <input id="sokw" type="string" class="form-control w-75 mx-4" placeholder="Nhập số kw">
+        </div>
+        <button onclick="HienThiThongTin2()" id="luongKETQUA1" class="btn btn-warning mx-4 mt-3 p-3 fw-bold custom-bold">TÍNH TIỀN ĐIỆN</button>
+        <div class="mt-4 bg-light w-50 mx-4 custom-bold">
+            📚<span id="khutiendien"></span>
+        </div>
+        <style> 
+            .custom-bold {
+            font-weight: bold !important;
+            font-size:large;
+            }
+        </style>
+    </section>
+    <section class="bg-success p-2 mt-4 pb-4">
+        <div class="p-3">
+            <h1 class="text-secondary bg-warning w-50 text-center">TÍNH TIỀN THUẾ</h1>
+        </div >
+        <div class="d-flex justify-content-around w-75">
+            <input id="yourname" type="string" placeholder="Nhập họ tên" class="form-control w-25">
+            <input id="tienthuenam" type="number" placeholder="Tổng thu nhập năm" class="form-control w-25">
+            <input id="nguoiphuthuoc" type="number" placeholder="Số người phụ thuộc" class="form-control w-25">
+        </div>
+        <button onclick="HienThiThongTin4()" id="luongKETQUA1" class="btn btn-warning mx-4 mt-3 p-3 fw-bold custom-bold">TÍNH TIỀN THUẾ</button>
+        <div class="mt-4 bg-light w-50 mx-4 custom-bold">
+            📚<span id="thutienthue"></span>
+        </div>
+        <style> 
+            .custom-bold {
+            font-weight: bold !important;
+            font-size:large;
+            }
+        </style>
+    </section>
+    <section class="bg-primary mt-4 pb-5">
+        <div class="p-3">
+            <h1 class="text-primary bg-warning w-25 text-center">TÍNH TIỀN CÁP</h1>
+        </div>
+        <div class="d-flex ml-4 w-50">
+            <select id="mySelect" onchange="myFunction()" class="form-control w-50">
+                <option value="">Chọn loại khách hàng</option>
+                <option value="1">Nhà Dân</option>
+                <option value="2">Doanh Nghiệp</option>
+            </select>
+            <div id="inputBox" style="display:none; margin-left:40px">
+                <input id="ahihi" class="form-control w-75" type="number" placeholder="Số kết nối">
+            </div>
+        </div>
+        <div class="d-flex w-50 mt-4">
+            <input id="masokhach" type="string" class="form-control w-75 mx-4" placeholder="Mã số khách hàng">
+            <input id="sokenhcao" type="number" class="form-control w-75 mx-4" placeholder="Số kênh cao cấp">
+        </div>
+        <button onclick="HienThiThongTin3()" id="luongKETQUA1" class="btn btn-warning mx-4 mt-3 p-3 fw-bold custom-bold">TÍNH TIỀN CÁP</button>
+        <div class="mt-4 bg-light w-50 mx-4 custom-bold">
+            📚<span id="thutiencap"></span>
+        </div>
+        <style> 
+            .custom-bold {
+            font-weight: bold !important;
+            font-size:large;
+            }
+        </style>
+    </section>
+    <script src="./index.js"></script>
+</body>
+</html>
